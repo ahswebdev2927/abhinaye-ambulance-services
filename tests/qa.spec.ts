@@ -1,0 +1,79 @@
+import { test, expect } from "@playwright/test";
+
+test.describe("Abhinaye Ambulance Services - Multi-Page QA", () => {
+  test("zero console errors or uncaught page errors on homepage", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("console", (msg) => {
+      if (msg.type() === "error") errors.push(msg.text());
+    });
+    page.on("pageerror", (err) => errors.push(err.message));
+
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "24/7 Ambulance Services in Hyderabad"
+    );
+    expect(errors).toEqual([]);
+  });
+
+  for (const route of ["/", "/about", "/services", "/ambulance-types", "/contact"]) {
+    test(`route ${route} loads cleanly with H1 and phone link`, async ({ page }) => {
+      await page.goto(route);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await expect(page.locator('a[href="tel:+919558844369"]').first()).toBeVisible();
+    });
+  }
+
+  for (const viewport of [
+    { name: "Desktop", width: 1440, height: 900 },
+    { name: "Tablet", width: 768, height: 1024 },
+    { name: "Mobile", width: 375, height: 812 },
+  ]) {
+    test(`zero horizontal overflow on ${viewport.name}`, async ({ page }) => {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      await page.goto("/");
+
+      const hasOverflow = await page.evaluate(() => {
+        return document.documentElement.scrollWidth > window.innerWidth;
+      });
+      expect(hasOverflow).toBe(false);
+    });
+  }
+
+  test("mobile hamburger menu opens and closes cleanly", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/");
+
+    const menuButton = page.getByRole("button", { name: /open navigation menu/i });
+    await expect(menuButton).toBeVisible();
+    await menuButton.click();
+
+    const drawer = page.locator("#mobile-nav-drawer");
+    await expect(drawer).toBeVisible();
+
+    await drawer.getByRole("link", { name: "Our Services" }).click();
+    await expect(page).toHaveURL(/\/services/);
+  });
+
+  test("contact enquiry form validates and prepares WhatsApp & Email links", async ({
+    page,
+  }) => {
+    await page.goto("/contact");
+
+    await page.getByRole("button", { name: "SEND ENQUIRY" }).click();
+    await expect(page.locator("form").getByRole("alert")).toContainText(
+      "Please enter your full name."
+    );
+
+    await page.locator("#full-name").fill("Test Caller");
+    await page.locator("#mobile").fill("9876543210");
+    await page.locator("#pickup").fill("Erramanzil, Hyderabad");
+    await page.getByRole("button", { name: "SEND ENQUIRY" }).click();
+
+    const statusBox = page.getByRole("status");
+    await expect(statusBox).toContainText("Enquiry Ready to Send");
+    await expect(statusBox.getByRole("link", { name: /send via whatsapp/i })).toHaveAttribute(
+      "href",
+      /wa\.me\/919558844369/
+    );
+  });
+});
