@@ -242,3 +242,39 @@ export const ambulanceTypesList = [
       "24 Hours Dead Body Freezer Box on Rent and Dead Body Freezer Box Ambulance Services in Hyderabad.",
   },
 ];
+
+export const serviceCategoryImages = {
+  // Folder 4: ICU On Wheels (TS 12 UD 1210)
+  criticalCare: [
+    "/images/4/WhatsApp Image 2026-12-03 at 12.18.27 PM.jpeg",
+    "/images/4/WhatsApp Image 2026-12-03 at 12.18.27 PM (1).jpeg",
+    "/images/4/WhatsApp Image 2026-12-03 at 12.18.27 PM (2).jpeg",
+    "/images/4/WhatsApp Image 2026-12-03 at 12.18.28 PM.jpeg",
+    "/images/4/WhatsApp Image 2026-12-03 at 12.18.28 PM (1).jpeg",
+  ],
+  // Folder 2: Blue Abhinaye Force Traveller (TS 08 UH 2635)
+  emergency: [
+    "/images/2/WhatsApp Image 2026-12-03 at 12.17.52 PM.jpeg",
+    "/images/2/WhatsApp Image 2026-12-03 at 12.17.52 PM (1).jpeg",
+    "/images/2/WhatsApp Image 2026-12-03 at 12.17.53 PM.jpeg",
+    "/images/2/WhatsApp Image 2026-12-03 at 12.17.53 PM (1).jpeg",
+    "/images/2/WhatsApp Image 2026-12-03 at 12.17.53 PM (2).jpeg",
+  ],
+  // Folder 3: White Force Traveller (TS 25 T 2061)
+  patientTransport: [
+    "/images/3/WhatsApp Image 2026-12-03 at 12.18.10 PM.jpeg",
+    "/images/3/WhatsApp Image 2026-12-03 at 12.18.10 PM (1).jpeg",
+    "/images/3/WhatsApp Image 2026-12-03 at 12.18.11 PM.jpeg",
+    "/images/3/WhatsApp Image 2026-12-03 at 12.18.11 PM (1).jpeg",
+    "/images/3/WhatsApp Image 2026-12-03 at 12.18.11 PM (2).jpeg",
+    "/images/3/WhatsApp Image 2026-12-03 at 12.18.11 PM (3).jpeg",
+  ],
+  // Folder 1: Compact Ambulance Van (AP 23 Y 6247)
+  mortuaryFreezer: [
+    "/images/1/WhatsApp Image 2026-12-03 at 12.18.43 PM.jpeg",
+    "/images/1/WhatsApp Image 2026-12-03 at 12.18.44 PM.jpeg",
+    "/images/1/WhatsApp Image 2026-12-03 at 12.18.44 PM (1).jpeg",
+    "/images/1/WhatsApp Image 2026-12-03 at 12.18.44 PM (2).jpeg",
+    "/images/1/WhatsApp Image 2026-12-03 at 12.18.45 PM.jpeg",
+  ],
+};

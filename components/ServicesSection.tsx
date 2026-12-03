@@ -2,9 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   HeartPulse,
   MapPin,
@@ -15,7 +17,7 @@ import {
   Truck,
   Wind,
 } from "lucide-react";
-import { businessInfo, mainServices } from "@/data/business";
+import { businessInfo, mainServices, serviceCategoryImages } from "@/data/business";
 
 type FilterTab =
   | "All"
@@ -38,7 +40,7 @@ const TAB_SPOTLIGHTS: Record<
     badge: string;
     title: string;
     description: string;
-    image: string;
+    images: string[];
     imageAlt: string;
     features: string[];
   }
@@ -48,8 +50,8 @@ const TAB_SPOTLIGHTS: Record<
     title: "ICU & Ventilator Ambulance Services",
     description:
       "Round-the-clock critical care ambulances in Hyderabad equipped for urgent hospital-to-hospital transfers and outstation ICU transport.",
-    image: businessInfo.images.icuInterior,
-    imageAlt: "ICU and Ventilator Ambulance Interior - Abhinaye Ambulance Services",
+    images: serviceCategoryImages.criticalCare,
+    imageAlt: "ICU and Ventilator Ambulance - Abhinaye Ambulance Services",
     features: ["Ventilator Support", "Oxygen System", "Critical Care Transit", "Local & Outstation"],
   },
   "Critical Care": {
@@ -57,8 +59,8 @@ const TAB_SPOTLIGHTS: Record<
     title: "24 Hours ICU, Ventilator & Oxygen Ambulance",
     description:
       "Dedicated ICU, ventilator, and oxygen-supported ambulances for critical patient transfers within Hyderabad and across Telangana.",
-    image: businessInfo.images.icuInterior,
-    imageAlt: "ICU Ambulance interior medical setup",
+    images: serviceCategoryImages.criticalCare,
+    imageAlt: "ICU Ambulance interior and exterior medical setup",
     features: ["ICU Ambulance", "Ventilator Support", "Oxygen Cylinder", "Outstation Ready"],
   },
   "Patient Transport": {
@@ -66,8 +68,8 @@ const TAB_SPOTLIGHTS: Record<
     title: "A/C, Non A/C & Outstation Patient Transport",
     description:
       "Clean, reliable air-conditioned and Non A/C ambulances for comfortable hospital visits, discharges, and long-distance outstation travel.",
-    image: businessInfo.images.acInterior,
-    imageAlt: "A/C Patient Transportation Ambulance Interior",
+    images: serviceCategoryImages.patientTransport,
+    imageAlt: "A/C Patient Transportation Ambulance",
     features: ["A/C Cabin", "Non A/C Option", "Outstation Routes", "Stretcher & Seating"],
   },
   "24/7 Emergency": {
@@ -75,8 +77,8 @@ const TAB_SPOTLIGHTS: Record<
     title: "24/7 Emergency Medical Transportation",
     description:
       "Direct phone dispatch from Erramanzil covering all Hyderabad zones—day or night—with rapid vehicle confirmation.",
-    image: businessInfo.images.icuFront,
-    imageAlt: "Abhinaye 24/7 Emergency Ambulance Front View",
+    images: serviceCategoryImages.emergency,
+    imageAlt: "Abhinaye 24/7 Emergency Ambulance",
     features: ["24/7 Availability", "Direct Phone Booking", "All Hyderabad Zones", "Fast Dispatch"],
   },
   "Mortuary & Freezer": {
@@ -84,11 +86,123 @@ const TAB_SPOTLIGHTS: Record<
     title: "AC Mortuary Vans & Dead Body Freezer Box",
     description:
       "Respectful 24-hour dead body ambulance services, AC mortuary vans on rent, and dead body freezer box rentals for families.",
-    image: businessInfo.images.acInterior,
-    imageAlt: "AC Mortuary Van and Freezer Box Service",
+    images: serviceCategoryImages.mortuaryFreezer,
+    imageAlt: "Mortuary Van and Ambulance Service",
     features: ["AC Mortuary Van", "Freezer Box on Rent", "Local & Outstation", "24/7 Assistance"],
   },
 };
+
+function CategoryImageCarousel({
+  images,
+  altPrefix,
+}: {
+  images: string[];
+  altPrefix: string;
+}) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (images.length <= 1 || isPaused) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % images.length);
+    }, 3500);
+
+    return () => window.clearInterval(timer);
+  }, [images.length, isPaused]);
+
+  const goPrev = () => {
+    setActiveIndex((prev) => (prev - 1 + images.length) % images.length);
+  };
+
+  const goNext = () => {
+    setActiveIndex((prev) => (prev + 1) % images.length);
+  };
+
+  return (
+    <div
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={`${altPrefix} photo gallery`}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
+      className="group/carousel relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#CBEBF2] shadow-sm bg-[#092D78]/5"
+    >
+      {images.map((src, idx) => (
+        <Image
+          key={src}
+          src={src}
+          alt={`${altPrefix} - photo ${idx + 1} of ${images.length}`}
+          fill
+          sizes="(max-width: 768px) 100vw, 340px"
+          className={`object-cover transition-opacity duration-500 ${
+            idx === activeIndex ? "opacity-100 z-0" : "opacity-0 -z-10"
+          }`}
+        />
+      ))}
+
+      {/* Subtle bottom gradient for dot visibility */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/50 to-transparent"
+      />
+
+      {/* Slide Counter Pill */}
+      <span className="absolute top-2.5 right-2.5 z-10 rounded-full bg-black/55 backdrop-blur-xs text-white text-[11px] font-semibold px-2.5 py-0.5">
+        {activeIndex + 1} / {images.length}
+      </span>
+
+      {/* Prev / Next Buttons */}
+      {images.length > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous image"
+            className="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#092D78] shadow-md flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover/carousel:opacity-100 focus:opacity-100 transition-opacity cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next image"
+            className="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#092D78] shadow-md flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover/carousel:opacity-100 focus:opacity-100 transition-opacity cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+
+          {/* Dot Indicators */}
+          <div className="absolute bottom-2.5 inset-x-0 z-10 flex items-center justify-center gap-1.5">
+            {images.map((src, idx) => (
+              <button
+                key={src}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`Show image ${idx + 1}`}
+                aria-current={idx === activeIndex ? "true" : undefined}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  idx === activeIndex
+                    ? "w-5 bg-white"
+                    : "w-2 bg-white/55 hover:bg-white/85"
+                }`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 function matchesTab(category: string, tab: FilterTab): boolean {
   if (tab === "All") return true;
@@ -271,15 +385,11 @@ export default function ServicesSection({ showAllInAllTab = false }: ServicesSec
             </div>
 
             <div className="sm:col-span-5">
-              <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#CBEBF2] shadow-sm bg-white">
-                <Image
-                  src={spotlight.image}
-                  alt={spotlight.imageAlt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 340px"
-                  className="object-cover"
-                />
-              </div>
+              <CategoryImageCarousel
+                key={activeTab}
+                images={spotlight.images}
+                altPrefix={spotlight.imageAlt}
+              />
             </div>
           </div>
 
