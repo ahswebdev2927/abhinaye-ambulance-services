@@ -278,3 +278,61 @@ export const serviceCategoryImages = {
     "/images/1/WhatsApp Image 2026-12-03 at 12.18.45 PM.jpeg",
   ],
 };
+
+export interface FleetGalleryImage {
+  src: string;
+  alt: string;
+}
+
+export interface FleetGalleryRow {
+  id: string;
+  heading: string;
+  direction: "right" | "left";
+  images: FleetGalleryImage[];
+}
+
+function buildGalleryImages(paths: string[], heading: string): FleetGalleryImage[] {
+  return paths.map((src, idx) => ({
+    src,
+    alt: `${heading} - photo ${idx + 1} of ${paths.length}`,
+  }));
+}
+
+export const fleetGalleryRows: FleetGalleryRow[] = [
+  {
+    id: "icu-ventilator-fleet",
+    heading: "ICU & Ventilator Fleet",
+    direction: "right",
+    images: buildGalleryImages(
+      serviceCategoryImages.criticalCare,
+      "ICU & Ventilator Fleet"
+    ),
+  },
+  {
+    id: "emergency-ambulances",
+    heading: "24/7 Emergency Ambulances",
+    direction: "left",
+    images: buildGalleryImages(
+      serviceCategoryImages.emergency,
+      "24/7 Emergency Ambulances"
+    ),
+  },
+  {
+    id: "ac-outstation-transport",
+    heading: "A/C & Outstation Transport",
+    direction: "right",
+    images: buildGalleryImages(
+      serviceCategoryImages.patientTransport,
+      "A/C & Outstation Transport"
+    ),
+  },
+  {
+    id: "mortuary-freezer-vans",
+    heading: "Mortuary & Freezer Vans",
+    direction: "left",
+    images: buildGalleryImages(
+      serviceCategoryImages.mortuaryFreezer,
+      "Mortuary & Freezer Vans"
+    ),
+  },
+];

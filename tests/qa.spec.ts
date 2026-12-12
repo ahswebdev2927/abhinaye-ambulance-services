@@ -76,4 +76,44 @@ test.describe("Abhinaye Ambulance Services - Multi-Page QA", () => {
       /wa\.me\/919558844369/
     );
   });
+
+  test("fleet marquee renders 4 alternating rows with fleet photos on mobile", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/");
+
+    const gallery = page.locator("#fleet-gallery");
+    await expect(gallery).toBeVisible();
+    await expect(gallery.getByRole("button", { name: /pause scrolling/i })).toHaveCount(0);
+
+    for (const heading of [
+      "ICU & Ventilator Fleet",
+      "24/7 Emergency Ambulances",
+      "A/C & Outstation Transport",
+      "Mortuary & Freezer Vans",
+    ]) {
+      await expect(gallery.getByRole("heading", { name: heading, level: 3 })).toBeVisible();
+    }
+
+    const directions = await gallery
+      .locator(".marquee-track")
+      .evaluateAll((els) => els.map((el) => el.getAttribute("data-direction")));
+    expect(directions).toEqual(["right", "left", "right", "left"]);
+
+    const firstCardBox = await gallery
+      .locator(".marquee-group")
+      .first()
+      .locator("div")
+      .first()
+      .boundingBox();
+    expect(firstCardBox).not.toBeNull();
+    expect(Math.round(firstCardBox!.width)).toBe(220);
+    expect(Math.round(firstCardBox!.height)).toBe(138);
+
+    const hasOverflow = await page.evaluate(() => {
+      return document.documentElement.scrollWidth > window.innerWidth;
+    });
+    expect(hasOverflow).toBe(false);
+  });
 });

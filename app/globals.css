@@ -100,3 +100,125 @@
 .animate-beacon {
   animation: beacon-pulse 2.2s ease-in-out infinite;
 }
+
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-viewport {
+  --marquee-duration: 28s;
+  overflow: hidden;
+  contain: layout style;
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 2.5%,
+    black 97.5%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 2.5%,
+    black 97.5%,
+    transparent 100%
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee-group {
+  display: flex;
+  gap: 0.75rem;
+  padding-inline-end: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .marquee-viewport {
+    --marquee-duration: 40s;
+  }
+
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 5%,
+      black 95%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 5%,
+      black 95%,
+      transparent 100%
+    );
+  }
+
+  .marquee-group {
+    gap: 1.25rem;
+    padding-inline-end: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track[data-direction="left"] {
+    animation: marquee-left var(--marquee-duration) linear infinite;
+  }
+
+  .marquee-track[data-direction="right"] {
+    animation: marquee-right var(--marquee-duration) linear infinite;
+  }
+
+  .marquee-row:focus-within .marquee-track,
+  .marquee-row[data-touch-paused="true"] .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .marquee-row:hover .marquee-track {
+      animation-play-state: paused;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-viewport {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .marquee-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee-group {
+    padding-inline: 1rem;
+  }
+
+  .marquee-group-clone {
+    display: none;
+  }
+}

@@ -18,6 +18,7 @@ import {
 } from "@/data/business";
 import HeroSection from "@/components/HeroSection";
 import ServicesSection from "@/components/ServicesSection";
+import FleetMarqueeSection from "@/components/FleetMarqueeSection";
 
 const highlightIcons = {
   clock: Clock,
@@ -99,6 +100,9 @@ export default function HomePage() {
 
       {/* F. Our Main Ambulance Services */}
       <ServicesSection />
+
+      {/* F2. Fleet Image Scroll Gallery */}
+      <FleetMarqueeSection />
 
       {/* G. Why Choose Us */}
       <section
