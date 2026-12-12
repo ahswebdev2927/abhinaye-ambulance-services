@@ -286,53 +286,127 @@ export interface FleetGalleryImage {
 
 export interface FleetGalleryRow {
   id: string;
-  heading: string;
   direction: "right" | "left";
   images: FleetGalleryImage[];
 }
 
-function buildGalleryImages(paths: string[], heading: string): FleetGalleryImage[] {
-  return paths.map((src, idx) => ({
-    src,
-    alt: `${heading} - photo ${idx + 1} of ${paths.length}`,
+function buildGalleryImages(
+  folder: string,
+  items: { file: string; alt: string }[]
+): FleetGalleryImage[] {
+  return items.map(({ file, alt }) => ({
+    src: `/images/gallery/${folder}/${file}`,
+    alt,
   }));
 }
 
 export const fleetGalleryRows: FleetGalleryRow[] = [
   {
-    id: "icu-ventilator-fleet",
-    heading: "ICU & Ventilator Fleet",
+    id: "row-1",
     direction: "right",
-    images: buildGalleryImages(
-      serviceCategoryImages.criticalCare,
-      "ICU & Ventilator Fleet"
-    ),
+    images: buildGalleryImages("row-1", [
+      {
+        file: "abhinaye-icu-ambulance-front-view-hyderabad.jpeg",
+        alt: "Abhinaye Ambulance Services blue Force Traveller ICU ambulance front view in Hyderabad",
+      },
+      {
+        file: "abhinaye-icu-on-wheels-left-side-view.jpeg",
+        alt: "Abhinaye ICU on Wheels ambulance left side profile",
+      },
+      {
+        file: "abhinaye-24-7-emergency-ambulance-rear-view.jpeg",
+        alt: "Abhinaye 24/7 emergency ambulance rear doors with LED display",
+      },
+      {
+        file: "abhinaye-icu-on-wheels-right-side-view.jpeg",
+        alt: "Abhinaye ICU on Wheels ambulance right side profile",
+      },
+      {
+        file: "abhinaye-icu-ventilator-ambulance-interior-hyderabad.jpeg",
+        alt: "Abhinaye ICU and ventilator ambulance cabin interior with stretcher and medical equipment",
+      },
+    ]),
   },
   {
-    id: "emergency-ambulances",
-    heading: "24/7 Emergency Ambulances",
+    id: "row-2",
     direction: "left",
-    images: buildGalleryImages(
-      serviceCategoryImages.emergency,
-      "24/7 Emergency Ambulances"
-    ),
+    images: buildGalleryImages("row-2", [
+      {
+        file: "abhinaye-ac-ambulance-right-side-view-hyderabad.jpeg",
+        alt: "Abhinaye A/C patient transport ambulance right side view in Hyderabad",
+      },
+      {
+        file: "abhinaye-ac-non-ac-ambulance-rear-view.jpeg",
+        alt: "Abhinaye A/C and Non A/C ambulance rear doors view",
+      },
+      {
+        file: "abhinaye-ac-ambulance-left-side-view.jpeg",
+        alt: "Abhinaye A/C ambulance left side profile",
+      },
+      {
+        file: "abhinaye-ac-ambulance-front-view-hyderabad.jpeg",
+        alt: "Abhinaye A/C ambulance front view in Hyderabad",
+      },
+      {
+        file: "abhinaye-ac-ambulance-stretcher-seating-interior.jpeg",
+        alt: "Abhinaye A/C ambulance interior with patient stretcher and attendant seating",
+      },
+      {
+        file: "abhinaye-ambulance-freezer-compartment-view.jpeg",
+        alt: "Abhinaye ambulance side freezer compartment open view",
+      },
+    ]),
   },
   {
-    id: "ac-outstation-transport",
-    heading: "A/C & Outstation Transport",
+    id: "row-3",
     direction: "right",
-    images: buildGalleryImages(
-      serviceCategoryImages.patientTransport,
-      "A/C & Outstation Transport"
-    ),
+    images: buildGalleryImages("row-3", [
+      {
+        file: "icu-on-wheels-emergency-ambulance-right-side.jpeg",
+        alt: "ICU on Wheels emergency ambulance right side view",
+      },
+      {
+        file: "icu-on-wheels-ventilator-stretcher-interior.jpeg",
+        alt: "ICU on Wheels ventilator ambulance interior with stretcher and monitoring setup",
+      },
+      {
+        file: "icu-on-wheels-24-7-ambulance-rear-view.jpeg",
+        alt: "ICU on Wheels 24/7 emergency ambulance rear view",
+      },
+      {
+        file: "icu-on-wheels-ambulance-front-view-hyderabad.jpeg",
+        alt: "ICU on Wheels Force Traveller ambulance front view in Hyderabad",
+      },
+      {
+        file: "icu-on-wheels-emergency-ambulance-left-side.jpeg",
+        alt: "ICU on Wheels 24/7 emergency ambulance left side view",
+      },
+    ]),
   },
   {
-    id: "mortuary-freezer-vans",
-    heading: "Mortuary & Freezer Vans",
+    id: "row-4",
     direction: "left",
-    images: buildGalleryImages(
-      serviceCategoryImages.mortuaryFreezer,
-      "Mortuary & Freezer Vans"
-    ),
+    images: buildGalleryImages("row-4", [
+      {
+        file: "compact-patient-transport-ambulance-rear-view.jpeg",
+        alt: "Compact patient transport ambulance van rear view",
+      },
+      {
+        file: "compact-patient-transport-ambulance-front-view.jpeg",
+        alt: "Compact patient transport ambulance van front view",
+      },
+      {
+        file: "compact-patient-transport-ambulance-right-side.jpeg",
+        alt: "Compact patient transport ambulance van right side view",
+      },
+      {
+        file: "compact-ambulance-stretcher-attendant-seat-interior.jpeg",
+        alt: "Compact ambulance van interior with stretcher and attendant seat",
+      },
+      {
+        file: "compact-patient-transport-ambulance-left-side.jpeg",
+        alt: "Compact patient transport ambulance van left side view",
+      },
+    ]),
   },
 ];

@@ -77,7 +77,7 @@ test.describe("Abhinaye Ambulance Services - Multi-Page QA", () => {
     );
   });
 
-  test("fleet marquee renders 4 alternating rows with fleet photos on mobile", async ({
+  test("fleet marquee renders 4 alternating rows from gallery without headings on mobile", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 812 });
@@ -86,20 +86,27 @@ test.describe("Abhinaye Ambulance Services - Multi-Page QA", () => {
     const gallery = page.locator("#fleet-gallery");
     await expect(gallery).toBeVisible();
     await expect(gallery.getByRole("button", { name: /pause scrolling/i })).toHaveCount(0);
+    await expect(gallery.locator("h3")).toHaveCount(0);
 
-    for (const heading of [
-      "ICU & Ventilator Fleet",
-      "24/7 Emergency Ambulances",
-      "A/C & Outstation Transport",
-      "Mortuary & Freezer Vans",
-    ]) {
-      await expect(gallery.getByRole("heading", { name: heading, level: 3 })).toBeVisible();
-    }
+    const rows = gallery.locator(".marquee-row");
+    await expect(rows).toHaveCount(4);
 
     const directions = await gallery
       .locator(".marquee-track")
       .evaluateAll((els) => els.map((el) => el.getAttribute("data-direction")));
     expect(directions).toEqual(["right", "left", "right", "left"]);
+
+    for (let i = 0; i < 4; i++) {
+      const firstImgSrc = await rows.nth(i).locator("img").first().getAttribute("src");
+      expect(firstImgSrc).toContain(`/images/gallery/row-${i + 1}/`);
+    }
+
+    const row1Box = await rows.nth(0).boundingBox();
+    const row2Box = await rows.nth(1).boundingBox();
+    expect(row1Box).not.toBeNull();
+    expect(row2Box).not.toBeNull();
+    const rowGap = Math.round(row2Box!.y - (row1Box!.y + row1Box!.height));
+    expect(rowGap).toBeLessThanOrEqual(16);
 
     const firstCardBox = await gallery
       .locator(".marquee-group")

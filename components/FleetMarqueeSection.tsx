@@ -44,13 +44,13 @@ export default function FleetMarqueeSection() {
     <section
       id="fleet-gallery"
       aria-labelledby="fleet-gallery-heading"
-      className="marquee-section scroll-mt-24 py-10 sm:py-16 bg-gradient-to-b from-[#EFF7FF]/55 via-white to-[#EFF7FF]/40 border-t border-[#E2E8F0]"
+      className="marquee-section scroll-mt-24 py-8 sm:py-12 bg-gradient-to-b from-[#EFF7FF]/55 via-white to-[#EFF7FF]/40 border-t border-[#E2E8F0]"
     >
       <h2 id="fleet-gallery-heading" className="sr-only">
         Ambulance Fleet Photo Gallery
       </h2>
 
-      <div className="space-y-6 sm:space-y-10">
+      <div className="space-y-3 sm:space-y-4 lg:space-y-5">
         {fleetGalleryRows.map((row) => (
           <div
             key={row.id}
@@ -69,12 +69,6 @@ export default function FleetMarqueeSection() {
             }}
             className="marquee-row touch-pan-y"
           >
-            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 mb-3 sm:mb-4">
-              <h3 className="text-lg sm:text-2xl font-bold text-[#092D78] text-center">
-                {row.heading}
-              </h3>
-            </div>
-
             <div className="marquee-viewport marquee-mask w-full">
               <div className="marquee-track" data-direction={row.direction}>
                 <MarqueeCardGroup row={row} />
