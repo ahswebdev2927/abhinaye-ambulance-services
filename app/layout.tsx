@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
 import { businessInfo } from "@/data/business";
-import { GOOGLE_TAG_MANAGER_CODE } from "@/data/constants";
+import { CALL_COUNTRY_CODE, CALL_PHONE_NUMBER, GOOGLE_TAG_MANAGER_CODE } from "@/data/constants";
 
 const poppins = Poppins({
   variable: "--font-heading",
@@ -25,11 +25,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(businessInfo.website),
   title: "Abhinaye Ambulance Services | 24/7 Ambulance Services in Hyderabad",
   description:
-    "Looking for 24/7 ambulance services in Hyderabad? Contact Abhinaye Ambulance Services for A/C, Non A/C, ICU, ventilator, oxygen system, outstation ambulance and mortuary van services. Call 9558844369.",
+    `Looking for 24/7 ambulance services in Hyderabad? Contact Abhinaye Ambulance Services for A/C, Non A/C, ICU, ventilator, oxygen system, outstation ambulance and mortuary van services. Call ${CALL_PHONE_NUMBER}.`,
   openGraph: {
     title: "Abhinaye Ambulance Services | 24/7 Ambulance Services in Hyderabad",
     description:
-      "24/7 Emergency, ICU, Ventilator, Oxygen System, A/C, Non A/C, Outstation Ambulance & Mortuary Van Services in Hyderabad. Call 9558844369.",
+      `24/7 Emergency, ICU, Ventilator, Oxygen System, A/C, Non A/C, Outstation Ambulance & Mortuary Van Services in Hyderabad. Call ${CALL_PHONE_NUMBER}.`,
     url: businessInfo.website,
     siteName: businessInfo.name,
     type: "website",
@@ -41,7 +41,7 @@ const localBusinessSchema = {
   "@type": "EmergencyService",
   name: businessInfo.name,
   url: businessInfo.website,
-  telephone: "+91-9558844369",
+  telephone: `${CALL_COUNTRY_CODE}-${CALL_PHONE_NUMBER}`,
   email: businessInfo.email,
   address: {
     "@type": "PostalAddress",

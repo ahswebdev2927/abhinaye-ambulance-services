@@ -1,1 +1,8 @@
 export const GOOGLE_TAG_MANAGER_CODE = "GTM-P324Z9XP";
+
+export const CALL_COUNTRY_CODE = "+91";
+export const CALL_PHONE_NUMBER = "9558844369";
+export const WHATSAPP_PHONE_NUMBER = "919558844369";
+
+export const TEL_HREF = `tel:${CALL_COUNTRY_CODE}${CALL_PHONE_NUMBER}`;
+export const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_PHONE_NUMBER}`;

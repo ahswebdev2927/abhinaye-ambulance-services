@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { GOOGLE_TAG_MANAGER_CODE } from "../data/constants";
+import { GOOGLE_TAG_MANAGER_CODE, TEL_HREF, WHATSAPP_HREF } from "../data/constants";
 
 test.describe("Abhinaye Ambulance Services - Multi-Page QA", () => {
   test("zero console errors or uncaught page errors on homepage", async ({ page }) => {
@@ -144,6 +144,31 @@ test.describe("Abhinaye Ambulance Services - Multi-Page QA", () => {
 
       const noscriptHtml = await page.locator("body noscript").first().innerHTML();
       expect(noscriptHtml).toContain(`https://www.googletagmanager.com/ns.html?id=${GOOGLE_TAG_MANAGER_CODE}`);
+    });
+
+    test(`Call & WhatsApp links and mobile floating bar are valid on ${route}`, async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.goto(route);
+
+      const telHrefs = await page
+        .locator('a[href^="tel:"]')
+        .evaluateAll((els) => els.map((el) => el.getAttribute("href")));
+      expect(telHrefs.length).toBeGreaterThan(0);
+      for (const href of telHrefs) {
+        expect(href).toBe(TEL_HREF);
+      }
+
+      const waHrefs = await page
+        .locator('a[href^="https://wa.me/"]')
+        .evaluateAll((els) => els.map((el) => el.getAttribute("href")));
+      expect(waHrefs.length).toBeGreaterThan(0);
+      for (const href of waHrefs) {
+        expect(href?.startsWith(WHATSAPP_HREF)).toBe(true);
+      }
+
+      const mobileBar = page.locator("div.fixed.bottom-0");
+      await expect(mobileBar.locator(`a[href="${TEL_HREF}"]`)).toBeVisible();
+      await expect(mobileBar.locator(`a[href^="${WHATSAPP_HREF}"]`)).toBeVisible();
     });
   }
 });

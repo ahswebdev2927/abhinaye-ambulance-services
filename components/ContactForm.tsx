@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { Mail, MessageCircle, Send } from "lucide-react";
 import { businessInfo, mainServices } from "@/data/business";
+import { WHATSAPP_HREF } from "@/data/constants";
 
 export default function ContactForm() {
   const [fullName, setFullName] = useState("");
@@ -50,7 +51,7 @@ export default function ContactForm() {
       .filter(Boolean)
       .join("\n");
 
-    const whatsappUrl = `https://wa.me/919558844369?text=${encodeURIComponent(text)}`;
+    const whatsappUrl = `${WHATSAPP_HREF}?text=${encodeURIComponent(text)}`;
     const mailtoUrl = `mailto:${businessInfo.email}?subject=${encodeURIComponent(
       `Ambulance Enquiry: ${service}`
     )}&body=${encodeURIComponent(text)}`;

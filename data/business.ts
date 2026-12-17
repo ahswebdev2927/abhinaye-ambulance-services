@@ -1,10 +1,11 @@
+import { CALL_PHONE_NUMBER, TEL_HREF, WHATSAPP_HREF } from "@/data/constants";
+
 export const businessInfo = {
   name: "Abhinaye Ambulance Services",
   owner: "A. Anjaiah Goud",
-  phoneDisplay: "9558844369",
-  telHref: "tel:+919558844369",
-  whatsappHref:
-    "https://wa.me/919558844369?text=Hello%20Abhinaye%20Ambulance%20Services%2C%20I%20need%20ambulance%20service.%20Please%20contact%20me.",
+  phoneDisplay: CALL_PHONE_NUMBER,
+  telHref: TEL_HREF,
+  whatsappHref: `${WHATSAPP_HREF}?text=Hello%20Abhinaye%20Ambulance%20Services%2C%20I%20need%20ambulance%20service.%20Please%20contact%20me.`,
   email: "info@abhinayeambulanceservices.com",
   website: "https://abhinayeambulanceservices.com",
   address: "H.No. 6-3-252/33, Beside IP Quarters, Erramanzil, Hyderabad-82, Telangana, India.",
@@ -117,7 +118,7 @@ export const mainServices = [
     title: "24 Hours Ambulance Services",
     category: "24/7 Emergency",
     description:
-      "Available day and night—call 9558844369 anytime for 24 hours ambulance services in Hyderabad.",
+      `Available day and night—call ${CALL_PHONE_NUMBER} anytime for 24 hours ambulance services in Hyderabad.`,
   },
   {
     slug: "emergency-medical-services",
@@ -159,7 +160,7 @@ export const mainServices = [
     title: "24 Hours Dead Body Freezer Box on Rent",
     category: "Freezer Box",
     description:
-      "Round-the-clock availability for 24 hours dead body freezer box on rent—call 9558844369 anytime.",
+      `Round-the-clock availability for 24 hours dead body freezer box on rent—call ${CALL_PHONE_NUMBER} anytime.`,
   },
 ];
 
@@ -170,7 +171,7 @@ export const whyChoosePoints = [
   "ICU and Ventilator Ambulance Service Categories",
   "Oxygen System Ambulance Service Category",
   "Mortuary Van and Freezer Box Rental Options",
-  "Direct Phone Booking (9558844369)",
+  `Direct Phone Booking (${CALL_PHONE_NUMBER})`,
   "Convenient Customer Assistance",
 ];
 

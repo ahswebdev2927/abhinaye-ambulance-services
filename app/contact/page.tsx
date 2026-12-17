@@ -3,11 +3,12 @@ import Link from "next/link";
 import { Clock, Mail, MapPin, MessageCircle, Phone, User } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import { businessInfo } from "@/data/business";
+import { CALL_PHONE_NUMBER } from "@/data/constants";
 
 export const metadata: Metadata = {
   title: "Contact Us 24/7 | Abhinaye Ambulance Services Hyderabad",
   description:
-    "Call 9558844369 or WhatsApp Abhinaye Ambulance Services in Erramanzil, Hyderabad for 24/7 emergency, ICU, ventilator, A/C, Non A/C, and mortuary ambulance services.",
+    `Call ${CALL_PHONE_NUMBER} or WhatsApp Abhinaye Ambulance Services in Erramanzil, Hyderabad for 24/7 emergency, ICU, ventilator, A/C, Non A/C, and mortuary ambulance services.`,
   alternates: { canonical: "/contact" },
 };
 
