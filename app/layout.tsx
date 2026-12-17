@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
 import { businessInfo } from "@/data/business";
+import { GOOGLE_TAG_MANAGER_CODE } from "@/data/constants";
 
 const poppins = Poppins({
   variable: "--font-heading",
@@ -82,7 +83,30 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${poppins.variable} ${inter.variable} scroll-smooth antialiased`}>
+      <head>
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_MANAGER_CODE}`}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+            `,
+          }}
+        />
+      </head>
       <body className="min-h-screen flex flex-col bg-white text-[#172B4D] font-sans pb-16 md:pb-0">
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GOOGLE_TAG_MANAGER_CODE}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}

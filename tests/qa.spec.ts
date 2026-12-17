@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { GOOGLE_TAG_MANAGER_CODE } from "../data/constants";
 
 test.describe("Abhinaye Ambulance Services - Multi-Page QA", () => {
   test("zero console errors or uncaught page errors on homepage", async ({ page }) => {
@@ -123,4 +124,26 @@ test.describe("Abhinaye Ambulance Services - Multi-Page QA", () => {
     });
     expect(hasOverflow).toBe(false);
   });
+
+  for (const route of ["/", "/about", "/services", "/ambulance-types", "/contact"]) {
+    test(`Google Tag Manager (${GOOGLE_TAG_MANAGER_CODE}) is included once on ${route}`, async ({
+      page,
+    }) => {
+      await page.goto(route);
+
+      const gtmScriptCount = await page
+        .locator(`head script[src="https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_MANAGER_CODE}"]`)
+        .count();
+      expect(gtmScriptCount).toBe(1);
+
+      const hasDataLayer = await page.evaluate(() => Array.isArray((window as unknown as { dataLayer?: unknown[] }).dataLayer));
+      expect(hasDataLayer).toBe(true);
+
+      const noscriptCount = await page.locator("body noscript").count();
+      expect(noscriptCount).toBeGreaterThanOrEqual(1);
+
+      const noscriptHtml = await page.locator("body noscript").first().innerHTML();
+      expect(noscriptHtml).toContain(`https://www.googletagmanager.com/ns.html?id=${GOOGLE_TAG_MANAGER_CODE}`);
+    });
+  }
 });

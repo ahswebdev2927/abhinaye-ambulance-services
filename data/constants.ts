@@ -1,0 +1,1 @@
+export const GOOGLE_TAG_MANAGER_CODE = "GTM-P324Z9XP";
