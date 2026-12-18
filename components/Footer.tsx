@@ -60,6 +60,11 @@ export default function Footer() {
                 Contact Us
               </Link>
             </li>
+            <li>
+              <Link href="/privacy-policy" className="hover:text-white transition-colors">
+                Privacy Policy
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -171,7 +176,12 @@ export default function Footer() {
 
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/75">
         <p>© 2026 Abhinaye Ambulance Services. All Rights Reserved.</p>
-        <p>Owner: {businessInfo.owner}</p>
+        <div className="flex items-center gap-4">
+          <Link href="/privacy-policy" className="hover:text-white underline underline-offset-2 transition-colors">
+            Privacy Policy
+          </Link>
+          <span>Owner: {businessInfo.owner}</span>
+        </div>
       </div>
     </footer>
   );

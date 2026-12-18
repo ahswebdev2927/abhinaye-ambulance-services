@@ -16,7 +16,7 @@ test.describe("Abhinaye Ambulance Services - Multi-Page QA", () => {
     expect(errors).toEqual([]);
   });
 
-  for (const route of ["/", "/about", "/services", "/ambulance-types", "/contact"]) {
+  for (const route of ["/", "/about", "/services", "/ambulance-types", "/contact", "/privacy-policy"]) {
     test(`route ${route} loads cleanly with H1 and phone link`, async ({ page }) => {
       await page.goto(route);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -125,7 +125,7 @@ test.describe("Abhinaye Ambulance Services - Multi-Page QA", () => {
     expect(hasOverflow).toBe(false);
   });
 
-  for (const route of ["/", "/about", "/services", "/ambulance-types", "/contact"]) {
+  for (const route of ["/", "/about", "/services", "/ambulance-types", "/contact", "/privacy-policy"]) {
     test(`Google Tag Manager (${GOOGLE_TAG_MANAGER_CODE}) is included once on ${route}`, async ({
       page,
     }) => {
