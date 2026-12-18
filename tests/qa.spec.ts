@@ -171,4 +171,13 @@ test.describe("Abhinaye Ambulance Services - Multi-Page QA", () => {
       await expect(mobileBar.locator(`a[href^="${WHATSAPP_HREF}"]`)).toBeVisible();
     });
   }
+
+  test("custom 404 page includes Home, Services, Call, and WhatsApp links", async ({ page }) => {
+    await page.goto("/non-existent-page");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("couldn't find that page");
+    await expect(page.locator('main a[href="/"]')).toBeVisible();
+    await expect(page.locator('main a[href^="/services"]')).toBeVisible();
+    await expect(page.locator(`main a[href="${TEL_HREF}"]`)).toBeVisible();
+    await expect(page.locator(`main a[href^="${WHATSAPP_HREF}"]`)).toBeVisible();
+  });
 });
